@@ -30,7 +30,7 @@ export function useTasks() {
     };
 
     const tasksCollection = collection(db, 'tasks');
-    const q = query(tasksCollection, where('userId', '==', user.uid), orderBy('createdAt', 'desc'));
+    const q = query(tasksCollection, where('userId', '==', user.uid), orderBy('createdAt', 'asc'));
 
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
         const tasksFromFirestore: Task[] = [];
