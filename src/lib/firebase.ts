@@ -4,25 +4,14 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// =================================================================
-// TODO: Replace the object below with your own Firebase configuration
-// from your Firebase project console.
-//
-// How to get it:
-// 1. Go to the Firebase console: https://console.firebase.google.com/
-// 2. Select your project.
-// 3. Go to Project settings (the ⚙️ icon).
-// 4. In the "Your apps" card, select your web app.
-// 5. Under "SDK setup and configuration", select "Config".
-// 6. Copy the `firebaseConfig` object and paste it here.
-// =================================================================
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCNNdMUiwzxPAkpEC3BmaSMuxRobIsaso0",
+  authDomain: "web-app-f5962.firebaseapp.com",
+  projectId: "web-app-f5962",
+  storageBucket: "web-app-f5962.firebasestorage.app",
+  messagingSenderId: "890765435840",
+  appId: "1:890765435840:web:c01c396eafaf3247289e25"
 };
 
 // Initialize Firebase
