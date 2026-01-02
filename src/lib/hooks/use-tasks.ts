@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import type { Task, TaskCategory } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { db, auth } from '@/lib/firebase';
-import { collection, query, where, onSnapshot, addDoc, updateDoc, doc, deleteDoc, Timestamp, orderBy } from 'firebase/firestore';
+import { collection, query, where, onSnapshot, addDoc, updateDoc, doc, deleteDoc, Timestamp } from 'firebase/firestore';
 import { useAuth } from '@/hooks/use-auth';
 
 // Helper to convert Firestore Timestamps to Dates
@@ -30,7 +30,9 @@ export function useTasks() {
     };
 
     const tasksCollection = collection(db, 'tasks');
-    const q = query(tasksCollection, where('userId', '==', user.uid), orderBy('createdAt', 'asc'));
+    // Query only by userId, removing the orderBy to avoid needing a composite index.
+    // Sorting will be handled on the client.
+    const q = query(tasksCollection, where('userId', '==', user.uid));
 
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
         const tasksFromFirestore: Task[] = [];
