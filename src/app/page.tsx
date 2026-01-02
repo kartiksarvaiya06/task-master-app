@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Header } from '@/components/Header';
 import TaskForm from '@/components/TaskForm';
 import TaskList from '@/components/TaskList';
@@ -59,14 +59,14 @@ export default function Home() {
   const completedTasksCount = useMemo(() => tasks.filter(t => t.completed).length, [tasks]);
   const progressPercentage = tasks.length > 0 ? (completedTasksCount / tasks.length) * 100 : 0;
   
-  if (loading) {
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+  
+  if (loading || !user) {
     return <div className="flex items-center justify-center h-screen"><p>Loading tasks...</p></div>;
-  }
-
-  if (!user) {
-    // This should be handled by the AuthProvider, but as a fallback
-    router.push('/login');
-    return null;
   }
 
   return (
