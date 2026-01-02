@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -8,14 +9,18 @@ import TaskFilters from '@/components/TaskFilters';
 import { useTasks } from '@/lib/hooks/use-tasks';
 import type { TaskCategory } from '@/lib/types';
 import { Progress } from '@/components/ui/progress';
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
 
 type SortOrder = 'newest' | 'oldest' | 'dueDate';
 
 export default function Home() {
+  const { user, loading } = useAuth();
   const { tasks, addTask, deleteTask, toggleTaskCompletion } = useTasks();
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<TaskCategory | 'All'>('All');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
+  const router = useRouter();
 
   const filteredAndSortedTasks = useMemo(() => {
     let filtered = tasks;
@@ -53,7 +58,16 @@ export default function Home() {
   
   const completedTasksCount = useMemo(() => tasks.filter(t => t.completed).length, [tasks]);
   const progressPercentage = tasks.length > 0 ? (completedTasksCount / tasks.length) * 100 : 0;
+  
+  if (loading) {
+    return <div className="flex items-center justify-center h-screen"><p>Loading tasks...</p></div>;
+  }
 
+  if (!user) {
+    // This should be handled by the AuthProvider, but as a fallback
+    router.push('/login');
+    return null;
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
