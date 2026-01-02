@@ -4,8 +4,18 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// TODO: Add your own Firebase configuration from your Firebase project console
-// https://firebase.google.com/docs/web/setup#available-libraries
+// =================================================================
+// TODO: Replace the object below with your own Firebase configuration
+// from your Firebase project console.
+//
+// How to get it:
+// 1. Go to the Firebase console: https://console.firebase.google.com/
+// 2. Select your project.
+// 3. Go to Project settings (the ⚙️ icon).
+// 4. In the "Your apps" card, select your web app.
+// 5. Under "SDK setup and configuration", select "Config".
+// 6. Copy the `firebaseConfig` object and paste it here.
+// =================================================================
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
   authDomain: "YOUR_AUTH_DOMAIN",
